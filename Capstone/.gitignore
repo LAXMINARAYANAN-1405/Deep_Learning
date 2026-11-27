@@ -1,0 +1,74 @@
+# ==============================================================================
+# Git Ignore Configuration - Capstone Oral Cancer Classification
+# ==============================================================================
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyd
+
+# C extensions
+*.so
+
+# Environments & virtualenvs
+venv/
+.venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# IDE & Editor Specific
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+.ipynb_checkpoints/
+
+# OS-generated files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+
+# Datasets (Large binary media files should not be version controlled)
+dataset/original/*
+!dataset/original/.gitkeep
+dataset/processed/*
+!dataset/processed/.gitkeep
+dataset/cleaned/*
+!dataset/cleaned/.gitkeep
+dataset/split/*
+!dataset/split/.gitkeep
+dataset/train/*
+!dataset/train/.gitkeep
+dataset/validation/*
+!dataset/validation/.gitkeep
+dataset/val/*
+!dataset/val/.gitkeep
+dataset/test/*
+!dataset/test/.gitkeep
+
+# Keras cache directory
+models/.keras/
+
+# Model weights, checkpoints and serialized graphs
+# models/*.keras
+# models/*.h5
+# models/*.hdf5
+# models/*.weights.h5
+models/checkpoints/
+*.ckpt*
+
+# Generated Experiment Results & Artifacts
+results/figures/*
+!results/figures/.gitkeep
+results/*.csv
+webapp/uploads/*
+!webapp/uploads/.gitkeep
+
+# Logs and runtime dumps
+*.log
+experiments/logs/

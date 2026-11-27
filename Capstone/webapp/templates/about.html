@@ -1,0 +1,96 @@
+{# webapp/templates/about.html — Project information page #}
+{% extends "base.html" %}
+{% block title %}About — OralCAM Research Prototype{% endblock %}
+
+{% block content %}
+<div class="site-wrapper" style="padding-bottom:48px;">
+
+  <div class="page-hero">
+    <h1>About OralCAM</h1>
+    <p>Comparative Reliability, Generalization, and Explainability of Deep
+       Learning Models for Oral Cancer Histopathology Classification.</p>
+  </div>
+
+  <div class="card">
+
+    <div class="about-section">
+      <h2>🎯 Research Objective</h2>
+      <p>This tool is a research prototype built as part of a capstone project
+         at Saveetha School of Engineering (Dept. of AI &amp; DS).
+         It compares <strong>EfficientNetB0</strong> and <strong>ResNet50</strong>
+         transfer-learning models for binary classification of oral histopathology
+         tiles into <span style="color:var(--clr-normal)"><strong>Normal</strong></span>
+         vs.
+         <span style="color:var(--clr-oscc)"><strong>Oral Squamous Cell Carcinoma (OSCC)</strong></span>.
+      </p>
+    </div>
+
+    <div class="about-section">
+      <h2>🤖 Loaded Models</h2>
+      <ul>
+        {% for arch, info in model_info.items() %}
+        <li>
+          <strong>{{ info.display_name }}</strong> —
+          Grad-CAM layer: <code>{{ info.gradcam_layer }}</code><br>
+          Checkpoint: <code style="font-size:.75rem;">{{ info.checkpoint }}</code>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div class="about-section">
+      <h2>🔬 Grad-CAM Method</h2>
+      <p>Gradient-weighted Class Activation Mapping (Grad-CAM) is computed using
+         TensorFlow GradientTape. Gradients of the sigmoid class score are taken
+         with respect to the final convolutional feature map, pooled over channels
+         to produce importance weights, then combined via a weighted sum and
+         ReLU-activated to produce a 7×7 heatmap. This is bilinearly upsampled
+         to 224×224 and blended with the original image (alpha = 0.45).</p>
+      <ul>
+        <li>EfficientNetB0: layer <code>top_conv</code> (7×7×1280)</li>
+        <li>ResNet50: layer <code>conv5_block3_out</code> (7×7×2048)</li>
+      </ul>
+    </div>
+
+    <div class="about-section">
+      <h2>📐 Preprocessing</h2>
+      <ul>
+        <li>All images resized to <strong>224×224 RGB</strong>.</li>
+        <li><strong>EfficientNetB0</strong>: raw pixel values [0, 255] —
+            the model's internal Rescaling layer handles normalisation.</li>
+        <li><strong>ResNet50</strong>: BGR zero-centred ImageNet mean subtraction
+            via <code>tf.keras.applications.resnet50.preprocess_input</code>.</li>
+      </ul>
+    </div>
+
+    <div class="about-section">
+      <h2>🏷️ Class Mapping</h2>
+      <ul>
+        <li><span style="color:var(--clr-normal)"><strong>Normal = 0</strong></span>
+            — Non-cancerous oral epithelium tissue.</li>
+        <li><span style="color:var(--clr-oscc)"><strong>OSCC = 1</strong></span>
+            — Oral Squamous Cell Carcinoma.</li>
+      </ul>
+      <p>The model outputs a single sigmoid value in [0, 1] representing the
+         probability of OSCC. A threshold of 0.5 is used for the binary decision.</p>
+    </div>
+
+    <div class="about-section">
+      <div class="disclaimer">
+        <span>⚠️</span>
+        <div>
+          <strong>Clinical Disclaimer.</strong>
+          This system is an <strong>academic research prototype</strong> developed
+          solely for the purposes of evaluating model reliability, generalization,
+          and visual explainability. It has <strong>not been validated for
+          clinical use</strong> and <strong>must not be used</strong> to inform
+          any diagnostic, prognostic, or therapeutic decision. All results should
+          be interpreted only by qualified medical professionals in a proper
+          clinical setting with validated diagnostic tools.
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /card -->
+</div><!-- /site-wrapper -->
+{% endblock %}

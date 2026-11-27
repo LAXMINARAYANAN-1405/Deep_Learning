@@ -1,0 +1,168 @@
+================================================================================
+ORAL CANCER HISTOPATHOLOGY DATASET AUDIT REPORT
+================================================================================
+Dataset Root Directory : C:\Users\laxmi\Documents\DeepLearning\Capstone\dataset
+Total Images Audited   : 5192
+Corrupted Images Found : 0
+
+--------------------------------------------------------------------------------
+1. SPLIT AND CLASS DISTRIBUTION
+--------------------------------------------------------------------------------
+Split        | Normal     | OSCC       | Total      | OSCC Ratio  
+-----------------------------------------------------------------
+train        | 2435       | 2511       | 4946       | 50.8%       
+val          | 28         | 92         | 120        | 76.7%       
+test         | 31         | 95         | 126        | 75.4%       
+-----------------------------------------------------------------
+TOTAL        | 2494       | 2698       | 5192       | 52.0%       
+
+--------------------------------------------------------------------------------
+2. IMAGE PROPERTIES (DIMENSIONS, FORMATS, COLOR CHANNELS)
+--------------------------------------------------------------------------------
+Dimensions (Width x Height):
+  - 224 x 224 pixels: 3968 images (76.4%)
+  - 2048 x 1536 pixels: 985 images (19.0%)
+  - 1536 x 2048 pixels: 238 images (4.6%)
+  - 1435 x 916 pixels: 1 images (0.0%)
+
+File Formats:
+  - JPEG: 5192 images
+
+Color Channels:
+  - RGB (3 channels): 5192 images
+
+--------------------------------------------------------------------------------
+3. DUPLICATE IMAGE ANALYSIS (MD5 FILE HASHES)
+--------------------------------------------------------------------------------
+Total Exact Duplicate Groups: 64
+  - Cross-Split Duplicate Groups (Leakage): 7
+    * LEAKAGE DETECTED: ['train\\Normal\\Normal_100x_73.jpg', 'val\\OSCC\\OSCC_100x_346.jpg']
+    * LEAKAGE DETECTED: ['train\\Normal\\Normal_400x_58.jpg', 'test\\OSCC\\OSCC_400x_331.jpg']
+    * LEAKAGE DETECTED: ['train\\OSCC\\OSCC_100x_347.jpg', 'test\\Normal\\Normal_100x_72.jpg']
+    * LEAKAGE DETECTED: ['train\\OSCC\\OSCC_400x_330.jpg', 'val\\Normal\\Normal_400x_57.jpg']
+    * LEAKAGE DETECTED: ['train\\OSCC\\OSCC_400x_363.jpg', 'test\\OSCC\\OSCC_400x_472.jpg']
+    * LEAKAGE DETECTED: ['val\\Normal\\Normal_400x_177.jpg', 'test\\OSCC\\OSCC_400x_112.jpg']
+    * LEAKAGE DETECTED: ['val\\Normal\\Normal_400x_178.jpg', 'test\\OSCC\\OSCC_400x_113.jpg']
+
+  - Cross-Class Duplicate Groups (Label Conflict): 19
+    * CONFLICT DETECTED: ['train\\Normal\\aug_137_7038.jpg', 'train\\OSCC\\aug_362_3449.jpg']
+    * CONFLICT DETECTED: ['train\\Normal\\aug_140_9355.jpg', 'train\\OSCC\\aug_364_1978.jpg']
+    * CONFLICT DETECTED: ['train\\Normal\\aug_141_8863.jpg', 'train\\OSCC\\aug_365_6599.jpg']
+    * CONFLICT DETECTED: ['train\\Normal\\aug_197_1.jpg', 'train\\OSCC\\aug_558_5269.jpg']
+    * CONFLICT DETECTED: ['train\\Normal\\aug_57_2664.jpg', 'train\\Normal\\aug_57_3978.jpg', 'train\\OSCC\\aug_221_9689.jpg']
+    * CONFLICT DETECTED: ['train\\Normal\\Normal_100x_73.jpg', 'val\\OSCC\\OSCC_100x_346.jpg']
+    * CONFLICT DETECTED: ['train\\Normal\\Normal_100x_74.jpg', 'train\\OSCC\\OSCC_100x_345.jpg']
+    * CONFLICT DETECTED: ['train\\Normal\\Normal_400x_176.jpg', 'train\\OSCC\\OSCC_400x_111.jpg']
+    * CONFLICT DETECTED: ['train\\Normal\\Normal_400x_179.jpg', 'train\\OSCC\\OSCC_400x_114.jpg']
+    * CONFLICT DETECTED: ['train\\Normal\\Normal_400x_180.jpg', 'train\\OSCC\\OSCC_400x_115.jpg']
+    * CONFLICT DETECTED: ['train\\Normal\\Normal_400x_181.jpg', 'train\\OSCC\\OSCC_400x_116.jpg']
+    * CONFLICT DETECTED: ['train\\Normal\\Normal_400x_182.jpg', 'train\\OSCC\\OSCC_400x_117.jpg']
+    * CONFLICT DETECTED: ['train\\Normal\\Normal_400x_183.jpg', 'train\\OSCC\\OSCC_400x_118.jpg']
+    * CONFLICT DETECTED: ['train\\Normal\\Normal_400x_58.jpg', 'test\\OSCC\\OSCC_400x_331.jpg']
+    * CONFLICT DETECTED: ['train\\Normal\\Normal_400x_59.jpg', 'train\\OSCC\\OSCC_400x_332.jpg']
+    * CONFLICT DETECTED: ['train\\OSCC\\OSCC_100x_347.jpg', 'test\\Normal\\Normal_100x_72.jpg']
+    * CONFLICT DETECTED: ['train\\OSCC\\OSCC_400x_330.jpg', 'val\\Normal\\Normal_400x_57.jpg']
+    * CONFLICT DETECTED: ['val\\Normal\\Normal_400x_177.jpg', 'test\\OSCC\\OSCC_400x_112.jpg']
+    * CONFLICT DETECTED: ['val\\Normal\\Normal_400x_178.jpg', 'test\\OSCC\\OSCC_400x_113.jpg']
+
+  - Within-Split Duplicate Groups: 44
+    * Duplicate within partition: ['train\\Normal\\aug_105_2436.jpg', 'train\\Normal\\aug_105_9422.jpg']
+    * Duplicate within partition: ['train\\Normal\\aug_115_5308.jpg', 'train\\Normal\\aug_115_6521.jpg']
+    * Duplicate within partition: ['train\\Normal\\aug_117_1684.jpg', 'train\\Normal\\aug_117_2666.jpg']
+    * Duplicate within partition: ['train\\Normal\\aug_121_3476.jpg', 'train\\Normal\\aug_121_4458.jpg']
+    * Duplicate within partition: ['train\\Normal\\aug_122_8132.jpg', 'train\\Normal\\aug_122_9578.jpg']
+    * Duplicate within partition: ['train\\Normal\\aug_126_1480.jpg', 'train\\Normal\\aug_126_1845.jpg']
+    * Duplicate within partition: ['train\\Normal\\aug_129_3389.jpg', 'train\\Normal\\aug_129_4767.jpg']
+    * Duplicate within partition: ['train\\Normal\\aug_12_2786.jpg', 'train\\Normal\\aug_12_6755.jpg']
+    * Duplicate within partition: ['train\\Normal\\aug_130_3064.jpg', 'train\\Normal\\aug_130_8743.jpg']
+    * Duplicate within partition: ['train\\Normal\\aug_135_4158.jpg', 'train\\Normal\\aug_135_9777.jpg']
+    * Duplicate within partition: ['train\\Normal\\aug_148_284.jpg', 'train\\Normal\\aug_148_4212.jpg']
+    * Duplicate within partition: ['train\\Normal\\aug_150_2698.jpg', 'train\\Normal\\aug_150_8507.jpg']
+    * Duplicate within partition: ['train\\Normal\\aug_154_3195.jpg', 'train\\Normal\\aug_154_6292.jpg']
+    * Duplicate within partition: ['train\\Normal\\aug_156_1931.jpg', 'train\\Normal\\aug_156_3222.jpg']
+    * Duplicate within partition: ['train\\Normal\\aug_168_1645.jpg', 'train\\Normal\\aug_168_2042.jpg']
+    * Duplicate within partition: ['train\\Normal\\aug_16_5001.jpg', 'train\\Normal\\aug_16_5780.jpg']
+    * Duplicate within partition: ['train\\Normal\\aug_171_3965.jpg', 'train\\Normal\\aug_171_8434.jpg']
+    * Duplicate within partition: ['train\\Normal\\aug_213_3487.jpg', 'train\\Normal\\aug_213_4597.jpg']
+    * Duplicate within partition: ['train\\Normal\\aug_178_2201.jpg', 'train\\Normal\\aug_178_9487.jpg']
+    * Duplicate within partition: ['train\\Normal\\aug_21_4958.jpg', 'train\\Normal\\aug_21_6503.jpg']
+    * Duplicate within partition: ['train\\Normal\\aug_184_7675.jpg', 'train\\Normal\\aug_184_9462.jpg']
+    * Duplicate within partition: ['train\\Normal\\aug_192_2281.jpg', 'train\\Normal\\aug_192_4539.jpg']
+    * Duplicate within partition: ['train\\Normal\\aug_1_3905.jpg', 'train\\Normal\\aug_1_824.jpg']
+    * Duplicate within partition: ['train\\Normal\\aug_201_1881.jpg', 'train\\Normal\\aug_201_6965.jpg']
+    * Duplicate within partition: ['train\\Normal\\aug_208_1405.jpg', 'train\\Normal\\aug_208_5064.jpg']
+    * Duplicate within partition: ['train\\Normal\\aug_20_5859.jpg', 'train\\Normal\\aug_20_9409.jpg']
+    * Duplicate within partition: ['train\\Normal\\aug_222_5255.jpg', 'train\\Normal\\aug_222_6526.jpg']
+    * Duplicate within partition: ['train\\Normal\\aug_224_1423.jpg', 'train\\Normal\\aug_224_7271.jpg']
+    * Duplicate within partition: ['train\\Normal\\aug_24_1644.jpg', 'train\\Normal\\aug_24_7862.jpg']
+    * Duplicate within partition: ['train\\Normal\\aug_28_2897.jpg', 'train\\Normal\\aug_28_3828.jpg']
+    * Duplicate within partition: ['train\\Normal\\aug_32_5951.jpg', 'train\\Normal\\aug_32_8022.jpg']
+    * Duplicate within partition: ['train\\Normal\\aug_35_189.jpg', 'train\\Normal\\aug_35_3768.jpg']
+    * Duplicate within partition: ['train\\Normal\\aug_37_4172.jpg', 'train\\Normal\\aug_37_4693.jpg']
+    * Duplicate within partition: ['train\\Normal\\aug_3_2782.jpg', 'train\\Normal\\aug_3_484.jpg']
+    * Duplicate within partition: ['train\\Normal\\aug_47_5084.jpg', 'train\\Normal\\aug_47_5477.jpg']
+    * Duplicate within partition: ['train\\Normal\\aug_48_8858.jpg', 'train\\Normal\\aug_48_9163.jpg']
+    * Duplicate within partition: ['train\\Normal\\aug_53_435.jpg', 'train\\Normal\\aug_53_8836.jpg']
+    * Duplicate within partition: ['train\\Normal\\aug_55_5414.jpg', 'train\\Normal\\aug_55_7451.jpg']
+    * Duplicate within partition: ['train\\Normal\\aug_5_3849.jpg', 'train\\Normal\\aug_5_3899.jpg']
+    * Duplicate within partition: ['train\\Normal\\aug_69_1546.jpg', 'train\\Normal\\aug_69_2949.jpg']
+    * Duplicate within partition: ['train\\Normal\\aug_79_1568.jpg', 'train\\Normal\\aug_79_8663.jpg']
+    * Duplicate within partition: ['train\\Normal\\aug_90_1101.jpg', 'train\\Normal\\aug_90_862.jpg']
+    * Duplicate within partition: ['train\\Normal\\aug_94_5076.jpg', 'train\\Normal\\aug_94_9080.jpg']
+    * Duplicate within partition: ['train\\Normal\\Normal_100x_5.jpg', 'train\\Normal\\Normal_100x_7.jpg']
+
+--------------------------------------------------------------------------------
+4. IDENTICAL FILENAME CONFLICTS ACROSS CLASSES
+--------------------------------------------------------------------------------
+Filenames appearing in both Normal and OSCC: 1
+  - 'aug_39_2866.jpg' exists in: train/Normal, train/OSCC
+
+--------------------------------------------------------------------------------
+5. AUGMENTATION BREAKDOWN ('aug_' PREFIX)
+--------------------------------------------------------------------------------
+Total Augmented Images: 3968 (76.4% of entire dataset)
+
+Split        | Original Normal  | Aug Normal   | Original OSCC    | Aug OSCC    
+---------------------------------------------------------------------------
+train        | 231              | 2204         | 747              | 1764        
+val          | 28               | 0            | 92               | 0           
+test         | 31               | 0            | 95               | 0           
+---------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+6. RELATIONSHIP ANALYSIS (AUGMENTED VS. ORIGINAL IMAGES)
+--------------------------------------------------------------------------------
+Observations on filename schema:
+  1. Original images follow optical magnification tagging:
+     Example: 'Normal_100x_1.jpg', 'OSCC_400x_10.jpg'
+     Total unaugmented images: 1,224 (290 Normal, 934 OSCC).
+
+  2. Augmented images follow synthetic generator indexing:
+     Example: 'aug_<seed_id>_<variation_hash>.jpg'
+     Normal has 658 distinct seed IDs (e.g., aug_0, aug_1, ...).
+     OSCC has 730 distinct seed IDs.
+
+  3. Leakage Risk Assessment:
+     - All 3,968 augmented images are strictly confined to the 'train' folder.
+     - No 'aug_' files appear in 'val' or 'test'.
+     - However, if the offline augmentation was performed on the FULL raw collection
+       BEFORE creating 'val' and 'test', images in 'val' or 'test' could be the unaugmented
+       parents of augmented tiles present in 'train'.
+
+--------------------------------------------------------------------------------
+7. ACTIONABLE FLAGS & RECOMMENDATIONS FOR MANUAL INSPECTION
+--------------------------------------------------------------------------------
+[FLAG 1] CONFLICTING LABEL ON IDENTICAL FILENAME:
+  - 'aug_39_2866.jpg' is present in both Normal and OSCC folders.
+    Action: Exclude or re-label this file before preprocessing.
+
+[FLAG 2] CLASS IMBALANCE IN EVALUATION SETS:
+  - Validation set is 76.7% OSCC.
+  - Test set is 75.4% OSCC.
+    Action: Model evaluation must prioritize OSCC Recall (Sensitivity), Specificity,
+    F1-score, and PR-AUC rather than raw overall accuracy.
+
+[FLAG 3] DATA INTEGRITY FOR EXPERIMENTS:
+  - To ensure 100% rigorous scientific validity in research reports, document that
+    the test set (126 images) contains only unaugmented clinical captures.
+================================================================================

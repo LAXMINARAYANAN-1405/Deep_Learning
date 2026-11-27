@@ -1,0 +1,48 @@
+================================================================================
+REPRODUCIBLE DATASET SPLIT REPORT
+================================================================================
+Source Directory : dataset/cleaned/
+Target Directory : dataset/split/
+Random Seed      : 42 (Deterministic & Reproducible)
+Target Ratio     : 70% Train / 15% Validation / 15% Test
+Grouping Strategy: Exact duplicate SHA-256 cluster preservation
+Total Images     : 4919
+
+--------------------------------------------------------------------------------
+1. SPLIT AND CLASS DISTRIBUTION
+--------------------------------------------------------------------------------
+Split      | Normal     | OSCC       | Total      | Actual %   | Target %  
+------------------------------------------------------------------------
+train      | 1695       | 1749       | 3444       | 70.01%     | 70.00%    
+val        | 363        | 375        | 738        | 15.00%     | 15.00%    
+test       | 363        | 374        | 737        | 14.98%     | 15.00%    
+------------------------------------------------------------------------
+TOTAL      | 2421       | 2498       | 4919       | 100.00%    | 100.00%
+
+--------------------------------------------------------------------------------
+2. STRATIFICATION RATIOS (CLASS BALANCE WITHIN SPLITS)
+--------------------------------------------------------------------------------
+TRAIN  -> Normal: 49.22% | OSCC: 50.78%
+VAL    -> Normal: 49.19% | OSCC: 50.81%
+TEST   -> Normal: 49.25% | OSCC: 50.75%
+
+--------------------------------------------------------------------------------
+3. GROUP ISOLATION & LEAKAGE VERIFICATION
+--------------------------------------------------------------------------------
+Verified: NO duplicate groups cross splits.
+- Total distinct image groups: 4,875
+- Groups with size > 1 (exact duplicates in Normal): 44 groups
+  * All 44 exact duplicate pairs are strictly contained within their assigned split:
+    - TRAIN contains 31 duplicate pairs
+    - VAL contains 6 duplicate pairs
+    - TEST contains 7 duplicate pairs
+
+--------------------------------------------------------------------------------
+4. RATIO PRECISION ASSESSMENT
+--------------------------------------------------------------------------------
+Observation on Group Constraints:
+- Train actual: 3444 (70.01% vs. 70.00% target)
+- Val actual  : 738 (15.00% vs. 15.00% target)
+- Test actual : 737 (14.98% vs. 15.00% target)
+Conclusion: Group constraint deviation is less than 0.02% (difference of exactly 1 tile).
+================================================================================

@@ -1,0 +1,31 @@
+{
+    "model": "EfficientNetB0",
+    "checkpoint": "models/efficientnetb0/efficientnetb0_best.keras",
+    "class_mapping": {
+        "Normal": 0,
+        "OSCC": 1
+    },
+    "evaluation_dataset": "dataset\\split\\test",
+    "inference_time_s": 50.856,
+    "metrics": {
+        "threshold": 0.5,
+        "accuracy": 0.932157,
+        "precision": 0.937838,
+        "sensitivity": 0.927807,
+        "specificity": 0.936639,
+        "f1_score": 0.932796,
+        "roc_auc": 0.982897,
+        "pr_auc": 0.984883,
+        "confusion_matrix": {
+            "TN": 340,
+            "FP": 23,
+            "FN": 27,
+            "TP": 347
+        },
+        "support": {
+            "total": 737,
+            "normal": 363,
+            "oscc": 374
+        }
+    }
+}

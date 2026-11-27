@@ -1,0 +1,139 @@
+================================================================================
+DATASET CLEANING & DE-DUPLICATION REPORT
+================================================================================
+Reference Document : PROJECT_CONTEXT.md
+Candidate Source   : dataset/train/ (Normal & OSCC)
+Cleaned Destination: dataset/cleaned/ (Normal & OSCC)
+
+--------------------------------------------------------------------------------
+1. SUMMARY OF IMAGE COUNTS
+--------------------------------------------------------------------------------
+Class        | Original Train   | Excluded     | Retained Clean  
+--------------------------------------------------------------
+Normal       | 2435             | 14           | 2421            
+OSCC         | 2511             | 13           | 2498            
+--------------------------------------------------------------
+TOTAL        | 4946             | 27           | 4919            
+
+--------------------------------------------------------------------------------
+2. COLLISION INVESTIGATION: aug_39_2866.jpg
+--------------------------------------------------------------------------------
+Filename             : aug_39_2866.jpg
+Normal File Size     : 5909 bytes
+Normal SHA-256       : 29dd4d893380a60870eed78189dcd18c245f3b3647b4d70bb6f7fc598e467901
+OSCC File Size       : 14044 bytes
+OSCC SHA-256         : 4d928e2d9595419a6cc97683009db531fd5e092c0e79c291a0b9a36b91b7b029
+Identical Content    : False
+Finding & Decision   : RETAIN BOTH: Files have different sizes and distinct SHA-256 hashes. They are independent image tiles that coincidentally share an augmented filename index. Since they reside in separate class subfolders, they do not collide on disk.
+
+--------------------------------------------------------------------------------
+3. VERIFIED EXCLUSIONS (CROSS-CLASS DUPLICATE CONFLICTS)
+--------------------------------------------------------------------------------
+Total Conflicting Duplicate Groups Excluded : 13
+Total Files Excluded Across All Groups      : 27
+Rule Applied: Confirmed conflicting groups removed as COMPLETE groups.
+
+Group #1 [SHA-256: ef4a85eddb300b9c0e8640b1aa452af04f59530935f59ff73027cf3be167e966]:
+  - [Normal] aug_137_7038.jpg (12111 bytes)
+  - [OSCC] aug_362_3449.jpg (12111 bytes)
+Group #2 [SHA-256: 3141568e632250cb5b45b840443c117f674d5c79e0926223ec9437dc2fe7fcf7]:
+  - [Normal] aug_140_9355.jpg (14736 bytes)
+  - [OSCC] aug_364_1978.jpg (14736 bytes)
+Group #3 [SHA-256: afa01156e8948127aaa54077846562a2848b2bf241eb6548ebe881f5193ade08]:
+  - [Normal] aug_141_8863.jpg (14537 bytes)
+  - [OSCC] aug_365_6599.jpg (14537 bytes)
+Group #4 [SHA-256: 6c4d6e7b79ec114d349abc0a047aaa68af6fc3ec593eb6af7c5bcb173ef20c90]:
+  - [Normal] aug_197_1.jpg (16454 bytes)
+  - [OSCC] aug_558_5269.jpg (16454 bytes)
+Group #5 [SHA-256: f983ffc61470a6fe1c050300c0eff5c9f9c1689ccbe25d695888ff7028b79000]:
+  - [Normal] aug_57_2664.jpg (14963 bytes)
+  - [Normal] aug_57_3978.jpg (14963 bytes)
+  - [OSCC] aug_221_9689.jpg (14963 bytes)
+Group #6 [SHA-256: 6e9f8b04b832c1b283643bcd41a121d3b22ed2bf11422db27ac16a82506b03ef]:
+  - [Normal] Normal_100x_74.jpg (2916428 bytes)
+  - [OSCC] OSCC_100x_345.jpg (2916428 bytes)
+Group #7 [SHA-256: 894d80d7db236dc05d0cbc2ccb41021a0952384473f0dbf3031f2818070e9cf6]:
+  - [Normal] Normal_400x_176.jpg (2297888 bytes)
+  - [OSCC] OSCC_400x_111.jpg (2297888 bytes)
+Group #8 [SHA-256: 6d7dfa079dd943ada56559b635c73293fdb374f2c6d3faf7b9934a03004b9576]:
+  - [Normal] Normal_400x_179.jpg (2169851 bytes)
+  - [OSCC] OSCC_400x_114.jpg (2169851 bytes)
+Group #9 [SHA-256: c206663511af047920e790f49509e70fa1b527c5ca476f2b3269d3b9c887d9c3]:
+  - [Normal] Normal_400x_180.jpg (2116653 bytes)
+  - [OSCC] OSCC_400x_115.jpg (2116653 bytes)
+Group #10 [SHA-256: 5d0b1b0380b2e0df5973b83e4b948d5b8e289107368d3912c7e3a4b66ca8d111]:
+  - [Normal] Normal_400x_181.jpg (2208028 bytes)
+  - [OSCC] OSCC_400x_116.jpg (2208028 bytes)
+Group #11 [SHA-256: ecb099ab511181fb8374d6af8fe48eed1ff9646e47460c13a8cd73d18aa29941]:
+  - [Normal] Normal_400x_182.jpg (2249447 bytes)
+  - [OSCC] OSCC_400x_117.jpg (2249447 bytes)
+Group #12 [SHA-256: f1132c01a183feafe045396e38f6f124100ec9d575ee8b8e99e2412af6530a82]:
+  - [Normal] Normal_400x_183.jpg (2214164 bytes)
+  - [OSCC] OSCC_400x_118.jpg (2214164 bytes)
+Group #13 [SHA-256: 16b5c8a51fc0ee2b6e8773534a301cd2b6eae5a47e00451f5db8366b249ef3f1]:
+  - [Normal] Normal_400x_59.jpg (2307481 bytes)
+  - [OSCC] OSCC_400x_332.jpg (2307481 bytes)
+
+--------------------------------------------------------------------------------
+4. PRESERVED SAME-CLASS DUPLICATES (FOR MANUAL REVIEW)
+--------------------------------------------------------------------------------
+Total Same-Class Duplicate Groups Preserved: 44
+Rule Applied: Preserved without exclusion per project guidelines (no label contradiction).
+
+Group #1 [Normal] [SHA-256: c53f056b4fc9e49c...]: aug_105_2436.jpg, aug_105_9422.jpg
+Group #2 [Normal] [SHA-256: faceb861fcf0a95b...]: aug_115_5308.jpg, aug_115_6521.jpg
+Group #3 [Normal] [SHA-256: a3d06b1ff300f689...]: aug_117_1684.jpg, aug_117_2666.jpg
+Group #4 [Normal] [SHA-256: ff32d970ad85f7b6...]: aug_121_3476.jpg, aug_121_4458.jpg
+Group #5 [Normal] [SHA-256: 225119caa53ece64...]: aug_122_8132.jpg, aug_122_9578.jpg
+Group #6 [Normal] [SHA-256: 29415d49d67558a3...]: aug_126_1480.jpg, aug_126_1845.jpg
+Group #7 [Normal] [SHA-256: a56e9c2626b1e774...]: aug_129_3389.jpg, aug_129_4767.jpg
+Group #8 [Normal] [SHA-256: 0f18472dcb7271b2...]: aug_12_2786.jpg, aug_12_6755.jpg
+Group #9 [Normal] [SHA-256: c6c162c3780faf35...]: aug_130_3064.jpg, aug_130_8743.jpg
+Group #10 [Normal] [SHA-256: c3f5f172fd039143...]: aug_135_4158.jpg, aug_135_9777.jpg
+Group #11 [Normal] [SHA-256: 63c9380bead8b57e...]: aug_148_284.jpg, aug_148_4212.jpg
+Group #12 [Normal] [SHA-256: 1ea9fa3f3a92b926...]: aug_150_2698.jpg, aug_150_8507.jpg
+Group #13 [Normal] [SHA-256: c70bb323b605c601...]: aug_154_3195.jpg, aug_154_6292.jpg
+Group #14 [Normal] [SHA-256: aa36f50938dd0250...]: aug_156_1931.jpg, aug_156_3222.jpg
+Group #15 [Normal] [SHA-256: a4e3eb36961ee9df...]: aug_168_1645.jpg, aug_168_2042.jpg
+Group #16 [Normal] [SHA-256: cb34c6ea45c5253c...]: aug_16_5001.jpg, aug_16_5780.jpg
+Group #17 [Normal] [SHA-256: d309d0731a3b9059...]: aug_171_3965.jpg, aug_171_8434.jpg
+Group #18 [Normal] [SHA-256: cdf1d53eda41d6ac...]: aug_178_2201.jpg, aug_178_9487.jpg
+Group #19 [Normal] [SHA-256: 00c1e402a7876452...]: aug_184_7675.jpg, aug_184_9462.jpg
+Group #20 [Normal] [SHA-256: 5b1a0268f91518fc...]: aug_192_2281.jpg, aug_192_4539.jpg
+Group #21 [Normal] [SHA-256: d6d621c8fe8727aa...]: aug_1_3905.jpg, aug_1_824.jpg
+Group #22 [Normal] [SHA-256: 715fbcd8035c220f...]: aug_201_1881.jpg, aug_201_6965.jpg
+Group #23 [Normal] [SHA-256: fc6b6f354d92d342...]: aug_208_1405.jpg, aug_208_5064.jpg
+Group #24 [Normal] [SHA-256: 25bcb8ca73f42018...]: aug_20_5859.jpg, aug_20_9409.jpg
+Group #25 [Normal] [SHA-256: 52330d9c3b77632d...]: aug_213_3487.jpg, aug_213_4597.jpg
+Group #26 [Normal] [SHA-256: c172b4f6b34ce003...]: aug_21_4958.jpg, aug_21_6503.jpg
+Group #27 [Normal] [SHA-256: 01d72831ee992eab...]: aug_222_5255.jpg, aug_222_6526.jpg
+Group #28 [Normal] [SHA-256: abe6686c7712cb2d...]: aug_224_1423.jpg, aug_224_7271.jpg
+Group #29 [Normal] [SHA-256: 8618daa8913a0bda...]: aug_24_1644.jpg, aug_24_7862.jpg
+Group #30 [Normal] [SHA-256: fcd872af499dfa60...]: aug_28_2897.jpg, aug_28_3828.jpg
+Group #31 [Normal] [SHA-256: fa98dd6fe7d22c1d...]: aug_32_5951.jpg, aug_32_8022.jpg
+Group #32 [Normal] [SHA-256: 998e47a6e7286751...]: aug_35_189.jpg, aug_35_3768.jpg
+Group #33 [Normal] [SHA-256: 0d82a5980d379024...]: aug_37_4172.jpg, aug_37_4693.jpg
+Group #34 [Normal] [SHA-256: 63efbb896ce0df5f...]: aug_3_2782.jpg, aug_3_484.jpg
+Group #35 [Normal] [SHA-256: ef1dde2dfa36d19a...]: aug_47_5084.jpg, aug_47_5477.jpg
+Group #36 [Normal] [SHA-256: fe1784010c85514a...]: aug_48_8858.jpg, aug_48_9163.jpg
+Group #37 [Normal] [SHA-256: 29ec7c5612fe6154...]: aug_53_435.jpg, aug_53_8836.jpg
+Group #38 [Normal] [SHA-256: dda4aa0fcf1e3972...]: aug_55_5414.jpg, aug_55_7451.jpg
+Group #39 [Normal] [SHA-256: bb1aa146648b174d...]: aug_5_3849.jpg, aug_5_3899.jpg
+Group #40 [Normal] [SHA-256: 309e5f554fa81082...]: aug_69_1546.jpg, aug_69_2949.jpg
+Group #41 [Normal] [SHA-256: 7880500184adde8b...]: aug_79_1568.jpg, aug_79_8663.jpg
+Group #42 [Normal] [SHA-256: 29b776e349982378...]: aug_90_1101.jpg, aug_90_862.jpg
+Group #43 [Normal] [SHA-256: cf3a80938fb05759...]: aug_94_5076.jpg, aug_94_9080.jpg
+Group #44 [Normal] [SHA-256: e7033588247da97e...]: Normal_100x_5.jpg, Normal_100x_7.jpg
+
+--------------------------------------------------------------------------------
+5. UNRESOLVED ISSUES & OBSERVATIONS FOR CAPSTONE REPORT
+--------------------------------------------------------------------------------
+1. The 13 cross-class duplicate groups (27 files) originated from the upstream Kaggle dataset,
+   where identical histological captures were incorrectly filed into both Normal and OSCC folders.
+   Excluding both halves prevents contradictory gradient updates during model optimization.
+2. In dataset/train/Normal, 44 groups of exact duplicates (88 files) exist within the same class.
+   One pair consists of original tiles (Normal_100x_5.jpg and Normal_100x_7.jpg), while 43 pairs
+   stem from synthetic offline augmentations. These have been retained in dataset/cleaned/Normal.
+3. Legacy validation (120 tiles) and test (126 tiles) folders remain completely untouched in dataset/
+   and are not included in dataset/cleaned/.
+================================================================================

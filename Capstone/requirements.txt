@@ -1,0 +1,27 @@
+# ==============================================================================
+# Capstone Project Dependencies
+# Comparative Reliability, Generalization & Explainability in Oral Cancer
+# Platform: Windows 11, Python 3.10, NVIDIA GeForce RTX 2050 (4 GB VRAM)
+# ==============================================================================
+
+# Deep Learning Framework
+tensorflow>=2.10.0,<2.16.0
+protobuf>=3.20.0,<3.21.0
+
+# Scientific Computing & Data Analysis
+numpy>=1.23.0,<2.0.0
+scipy>=1.9.0
+pandas>=1.5.0
+scikit-learn>=1.1.0
+
+# Image Processing & Computer Vision
+opencv-python>=4.6.0
+Pillow>=9.3.0
+
+# Visualization & Reporting
+matplotlib>=3.6.0
+seaborn>=0.12.0
+
+# Web Application Prototype
+flask>=2.2.0
+Werkzeug>=2.2.0

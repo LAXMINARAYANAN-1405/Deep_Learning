@@ -1,0 +1,102 @@
+{# webapp/templates/index.html — Upload page #}
+{% extends "base.html" %}
+{% block title %}Analyse Image — OralCAM Research Prototype{% endblock %}
+
+{% block content %}
+<div class="site-wrapper">
+
+  <!-- ── Hero ──────────────────────────────────────────────── -->
+  <div class="page-hero">
+    <h1>Oral Cancer Histopathology Classification</h1>
+    <p>Upload a histopathology tile and select a model to get a classification
+       result with Grad-CAM saliency visualization.</p>
+  </div>
+
+  <!-- ── Error / warning ───────────────────────────────────── -->
+  {% if error %}
+  <div class="alert alert-error">
+    <span>⚠️</span>
+    <div>{{ error }}</div>
+  </div>
+  {% endif %}
+
+  <!-- ── Disclaimer ────────────────────────────────────────── -->
+  <div class="disclaimer" style="margin-bottom:24px;">
+    <span>⚠️</span>
+    <div>
+      <strong>Academic Research Prototype.</strong>
+      This tool is designed exclusively for research and educational purposes.
+      It is <strong>not validated for clinical use</strong> and must
+      <strong>not</strong> be used to inform any diagnostic or treatment decision.
+    </div>
+  </div>
+
+  <form id="predict-form" method="POST" action="{{ url_for('predict') }}"
+        enctype="multipart/form-data">
+
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:24px;">
+
+      <!-- ── Upload card ──────────────────────────────────── -->
+      <div class="card">
+        <div class="card-title">📂 Upload Histopathology Image</div>
+
+        <div class="upload-area" id="upload-area">
+          <input type="file" id="file-input" name="image"
+                 accept=".jpg,.jpeg,.png" required/>
+          <div class="upload-icon">🖼️</div>
+          <h3>Drag &amp; drop or click to browse</h3>
+          <p>Supported formats: JPG, JPEG, PNG &nbsp;·&nbsp; Max 16 MB</p>
+        </div>
+
+        <div class="upload-preview" id="upload-preview">
+          <img id="preview-img" src="" alt="Preview"/>
+          <span class="preview-name" id="preview-name"></span>
+        </div>
+      </div>
+
+      <!-- ── Model selector card ──────────────────────────── -->
+      <div class="card">
+        <div class="card-title">🤖 Select Architecture</div>
+
+        <div class="model-grid">
+          {% for arch, info in model_info.items() %}
+          <label class="model-option">
+            <input type="radio" name="model" value="{{ arch }}"
+                   {% if loop.first %}checked{% endif %}/>
+            <div class="model-card">
+              <span class="model-card-name">{{ info.display_name }}</span>
+              <span class="model-card-layer">Grad-CAM: {{ info.gradcam_layer }}</span>
+              {% if arch == "efficientnetb0" %}
+              <span class="model-card-desc">Compound-scaled · 7×7×1280 feature map</span>
+              {% else %}
+              <span class="model-card-desc">Residual learning · 7×7×2048 feature map</span>
+              {% endif %}
+            </div>
+          </label>
+          {% endfor %}
+        </div>
+
+        <!-- Spacer then submit -->
+        <div style="margin-top: auto; padding-top:16px;">
+          <div class="disclaimer" style="margin-bottom:16px;">
+            <span>ℹ️</span>
+            <div style="font-size:.8rem;">
+              Both models are pre-trained ImageNet checkpoints fine-tuned on oral
+              histopathology images. Class mapping:
+              <code style="color:var(--clr-normal)">Normal = 0</code>,
+              <code style="color:var(--clr-oscc)">OSCC = 1</code>.
+            </div>
+          </div>
+          <button type="submit" id="submit-btn"
+                  class="btn btn-primary btn-block" disabled>
+            🔬 Analyse Image
+          </button>
+        </div>
+      </div>
+
+    </div><!-- /grid -->
+
+  </form>
+
+</div><!-- /site-wrapper -->
+{% endblock %}
